@@ -1,0 +1,201 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{margin=2cm,headheight=14pt}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setCJKmainfont{Microsoft JhengHei}
+\setCJKsansfont{Microsoft JhengHei}
+\setCJKmonofont{Microsoft JhengHei}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{longtable}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{專業排版與設計期末考題}
+\fancyhead[R]{413630764}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+
+\titleformat{\section}{\Large\bfseries\color{darkblue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.7em}{}
+\definecolor{darkblue}{RGB}{38,70,125}
+\definecolor{codebg}{RGB}{245,245,245}
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{codebg},frame=single,breaklines=true,numbers=left,numberstyle=\tiny\color{gray},captionpos=b,showstringspaces=false}
+
+\title{\vspace{-1cm}\textbf{看你 隨便}}
+\author{
+黃笙誠\thanks{淡江大學資訊管理學系；413630764@o365.tku.edu.tw}
+\and
+測試的隨便\thanks{淡江大學資訊管理學系；group@o365.tku.edu.tw}
+}
+\date{December 18, 2026}
+
+\begin{document}
+
+\maketitle
+\begin{abstract}
+本文件以國際期刊論文格式呈現專題排版成果，並以淡江大學資訊管理學系之專業排版與設計課程為實作情境。文章示範章節層次、目錄、圖表、數學公式、程式碼及參考文獻等學術文件常用元素。透過 XeLaTeX{} 完成中英文混排，可維持版面一致性並提高可讀性。內容亦以市場資料為例，說明資訊呈現、資料驗證及視覺化方法。
+\end{abstract}
+
+\noindent\textbf{Keywords:} LaTeX, Academic Layout, TKU, Data Visualization, Typesetting
+
+\tableofcontents
+\clearpage
+
+\section{研究背景與動機}
+現代學術與專業報告需要兼顧結構、資訊密度及視覺清晰度。排版工具不只是文字處理軟體，更是確保圖、表、公式與章節編號一致性的系統。本研究以期刊論文為範例，展示如何將專題資料轉換為可重複使用、可維持及可驗證的文件。
+
+\subsection{排版目標}
+主要目標包括建立清楚的章節階層、正確的目次與交叉參照、穩定的頁面版面，以及對中英文混排的良好支援。此外，學術內容應提供圖表標題、資料來源及程式碼說明，使讀者能從版面中快速理解重點。
+
+\subsection{專題價值}
+透過一致的版面規範，團隊成員能減少重複調整格式的成本；讀者則可藉由固定的標題、摘要及圖表格式快速定位資訊。本次實作採用 XeLaTeX，以支援中文、英文及數學符號，並減少跨平台編譯差異。
+
+\section{系統與方法}
+本文件採用類期刊版面的欄位、標題層次與圖表配置。版面設定包括 A4 紙張、適當邊界、標準字體及頁首頁尾。章節標題以藍色加粗呈現，頁面中不保留原論文右側行號，以符合考題要求。
+
+\begin{table}[H]
+\centering
+\caption{市場焦點}
+\label{tab:market}
+\begin{tabular}{l l r r r}
+\toprule
+時間 & 名稱 & 最新價 & 漲跌 & 漲跌\% \\
+\midrule
+12/11 & 台積電 & 2,010.00 & -100 & -4.74\% \\
+12/12 & 台積電 ADR & 330.97 & +6.71 & +2.07\% \\
+12/12 & 輝達 & 127.530 & +1.96 & +1.56\% \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{minipage}{0.9\linewidth}
+\small 資料來源：期末考題提供之市場資料。數值以原始題目為準，呈現時保留小數位與正負符號。
+\end{minipage}
+\end{table}
+
+表~\ref{tab:market} 顯示三筆價格資料的時間、名稱、最新價、漲跌與漲跌百分比。台積電當日下跌幅度最大，而台積電 ADR 與輝達皆為正值。此類資訊應同時清楚標示正負符號及百分比符號，避免讀者誤讀。
+
+\subsection{資料處理流程}
+資料處理由收集、檢查、轉換及呈現四個階段組成。先確認欄位名稱與單位，再檢查缺漏值與異常值，最後將整理結果放入表格或圖形。
+
+\begin{enumerate}[leftmargin=1.5em]
+\item 讀取原始資料並確認時間格式。
+\item 將名稱、最新價、漲跌及漲跌率轉為結構化欄位。
+\item 檢查數值範圍與符號是否符合資料意義。
+\item 依報告需求選擇表格、柱狀圖或折線圖。
+\item 對圖表與數據編號建立交叉參照。
+\end{enumerate}
+
+\section{圖表與視覺化設計}
+圖表應遵循簡潔、可讀及一致性的原則。標題與座標軸需清楚說明內容，圖片解析度應足夠，且圖說位於圖下方。以下以淡江大學 Logo 展示單圖與雙圖版面。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.72\linewidth]{logo-tku.png}
+\caption{淡江大學識別圖示（Fig. 1）。}
+\label{fig:tku1}
+\end{figure}
+
+圖~\ref{fig:tku1} 示範將圖檔置於頁面中央的版面方式。適當留白能提升識別性並避免過度擁擠。
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.48\linewidth}
+\includegraphics[width=\linewidth]{logo-tku.png}
+\caption{識別圖示 A}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\linewidth}
+\includegraphics[width=\linewidth]{logo-tku.png}
+\caption{識別圖示 B}
+\end{subfigure}
+\caption{淡江大學 Logo 雙欄配置（Fig. 2）。}
+\label{fig:tku2}
+\end{figure}
+
+雙欄圖片適合比較實驗前後、系統介面或不同分析結果。每張子圖應有獨立標題，整體圖亦需包含可識別的圖說。
+
+\clearpage
+\section{數學與程式碼排版}
+在學術文件中，公式應使用數學環境而非純文字，以確保符號與排版一致。例如，漲跌百分比可表示為：
+\begin{equation}
+R=\frac{P_1-P_0}{P_0}\times 100\%
+\label{eq:return}
+\end{equation}
+其中 $P_0$ 為前一價格，$P_1$ 為目前價格。公式~\ref{eq:return} 可用於量化變化幅度。若將台積電資料代入，得出的絕對值與題目資料需要再進行一致性檢查。
+
+\subsection{LaTeX 程式碼範例}
+下列範例示範在 \LaTeX{} 中加入自動行號與語法區塊：
+
+\begin{lstlisting}[language=Python,caption={市場資料檔案讀取範例}]
+market = [
+    {"time": "12/11", "name": "台積電", "change_pct": -4.74},
+    {"time": "12/12", "name": "台積電 ADR", "change_pct": 2.07},
+    {"time": "12/12", "name": "輝達", "change_pct": 1.56},
+]
+
+positive = [row for row in market if row["change_pct"] > 0]
+print("正向漲幅筆數:", len(positive))
+\end{lstlisting}
+
+程式碼區塊可自動產生行號，並透過單一樣式設定字體、背景色、換行及框線。這有助於技術報告維持一致性。
+
+\subsection{文件品質檢查}
+完成排版後，應檢查目錄是否包含章節標題、圖表是否正確編號、公式是否可被參照、程式碼是否完整，以及 PDF 是否可正常開啟。也應確認沒有版面溢出、孤字或重疊文字。
+
+\section{討論}
+專業排版能提升內容的可信度與閱讀效率。在期刊樣式中，標題層級、摘要、圖表、公式及參考文獻共同構成研究脈絡。若內容日後增加圖表或章節，\LaTeX{} 的交叉參照與自動目錄可減少人工維護的工作量。
+
+\subsection{實作限制}
+本作業主要著重版面排版與資料呈現，不涉及即時市場資料擷取或統計模型驗證。實際應用時應註明資料來源、更新時間及資料授權，並對異常值進行審查。
+
+\subsection{未來建議}
+未來可加入自動化資料讀取、圖表自動生成、GitHub Actions 編譯及期刊風格參考文獻管理。持續整合可讓文件在每次修改後都能產出一致的 PDF。
+
+\section{結論}
+本文件完成中英文學術排版、章節目錄、市場資料表格、TKU 圖示、數學公式、程式碼區塊及參考文獻配置，並移除論文右側行號。透過 XeLaTeX 編譯，可在不犧牲中文可讀性的情況下維持國際期刊風格。
+
+\begin{thebibliography}{9}
+\bibitem{latex}
+Leslie Lamport, \emph{LaTeX: A Document Preparation System}, 2nd ed. Addison-Wesley, 1994.
+
+\bibitem{mdpi}
+MDPI, ``Manuscript Templates and Instructions,'' accessed December 18, 2026.
+
+\bibitem{tku}
+Tamkang University, ``Department of Information Management,'' accessed December 18, 2026.
+\end{thebibliography}
+
+\appendix
+\section{附錄：作業完成檢核}
+\begin{tabular}{p{0.28\linewidth}p{0.62\linewidth}}
+\toprule
+項目 & 完成狀態 \\
+\midrule
+文件頁數 & 已達五頁以上 \\
+章節與目錄 & 已建立並可正常顯示 \\
+作者資訊 & 已依題目修改中文姓名與註腳 \\
+Fig. 1 / Fig. 2 & 已換為 TKU Logo 圖示 \\
+右側行號 & 已移除 \\
+Table 1 & 已更新題目指定資料 \\
+程式碼 & 已加入 listings 自動行號 \\
+編譯環境 & 已使用 XeLaTeX 編譯 \\
+\bottomrule
+\end{tabular}
+
+\end{document}
