@@ -1,0 +1,11 @@
+\contentsline {section}{\numberline {1}研究背景與動機}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}排版目標}{2}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}專題價值}{2}{subsection.1.2}%
+\contentsline {section}{\numberline {2}研究方法與資料處理}{2}{section.2}%
+\contentsline {section}{\numberline {3}市場焦點資料}{2}{section.3}%
+\contentsline {section}{\numberline {4}圖表與視覺化設計}{2}{section.4}%
+\contentsline {section}{\numberline {5}數學與程式碼排版}{4}{section.5}%
+\contentsline {subsection}{\numberline {5.1}LaTeX 程式碼範例}{4}{subsection.5.1}%
+\contentsline {section}{\numberline {6}討論與結論}{4}{section.6}%
+\contentsline {section}{Appendix A. 附錄：作業完成檢核}{5}{appendix.A}%
+\contentsline {section}{}{5}{section*.4}%
