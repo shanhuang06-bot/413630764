@@ -1,0 +1,154 @@
+\documentclass[applsci,article,accept,moreauthors]{Definitions/mdpi}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{listings}
+\usepackage{xcolor}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setCJKmainfont{Microsoft JhengHei}
+\setCJKsansfont{Microsoft JhengHei}
+\setCJKmonofont{Microsoft JhengHei}
+
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{gray!10},frame=single,breaklines=true,numbers=left,numberstyle=\tiny\color{gray},captionpos=b,showstringspaces=false}
+
+\microtypesetup{disable}
+
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{1}
+\articlenumber{0}
+\pubyear{2027}
+\copyrightyear{2027}
+
+\Title{智慧商業與資料分析專題}
+\newcommand{\orcidauthorA}{0000-0000-0000-000X}
+\Author{黃笙誠 \authormark{1}\orcidA{}, 陳小明 \authormark{2,*}}
+\AuthorNames{黃笙誠, 陳小明}
+\address{%
+\affiliation{1}{淡江大學資訊管理學系；413630764@o365.tku.edu.tw}
+\affiliation{2}{淡江大學資訊管理學系；member@o365.tku.edu.tw}}
+\corres{Correspondence: 413630764@o365.tku.edu.tw}
+
+\abstract{本研究以國際期刊論文版面為範例，展示如何將專題資料以清楚、一致且可驗證的方式呈現。研究內容包含章節層次、目錄、圖表、資料表、數學公式及程式碼排版，並使用淡江大學資訊管理學系的專題資料進行實作。透過 XeLaTeX 完成中英文混排，可維持版面一致性並提高可讀性。本次實作將市場焦點資料整理成學術表格、比較資訊圖示，並確認圖表、公式與交叉參照能正確編號。}
+\keyword{智慧商業；資料分析；LaTeX；期刊排版；淡江大學}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+\section{研究背景與動機}
+現代學術與專業報告需要兼顧結構、資訊密度及視覺清晰度。排版工具不只處理文字，也能確保圖表、公式、章節與交叉參照保持一致。本專題以國際期刊論文為範例，展示如何將市場與專題資料轉換為可重複使用的學術文件。
+
+\subsection{排版目標}
+主要目標包括建立清楚的章節階層、正確目錄、穩定頁面版面，以及對中英文混排的良好支援。圖表與程式碼應具有標題、編號及說明，使讀者能快速理解內容。
+
+\subsection{專題價值}
+透過一致的版面規範，團隊成員能減少重複調整格式的成本；讀者則可藉由固定的標題、摘要及圖表格式快速定位資訊。本次實作採用 XeLaTeX，以支援中文、英文及數學符號。
+
+\section{研究方法與資料處理}
+本文件採用 A4 版面、期刊欄位、標準字體及頁首頁尾。資料處理流程包含收集、檢查、轉換與呈現四個階段，先確認欄位名稱與單位，再檢查缺漏值與異常值，最後將整理結果放入表格或圖形。
+
+\begin{enumerate}[nosep]
+\item 讀取原始資料並確認時間格式。
+\item 將名稱、最新價、漲跌與漲跌率轉為結構化欄位。
+\item 檢查數值範圍與正負符號。
+\item 依報告需求選擇表格或圖形。
+\item 建立圖表與資料的交叉參照。
+\end{enumerate}
+
+\section{市場焦點資料}
+表~\ref{tab:market} 顯示三筆市場焦點資料的時間、名稱、最新價、漲跌與漲跌百分比。台積電當日下跌幅度最大，而台積電 ADR 與輝達皆為正值。
+
+\begin{table}[H]
+\caption{市場焦點\label{tab:market}}
+\begin{tabularx}{\textwidth}{CCCCC}
+\toprule
+\textbf{時間} & \textbf{名稱} & \textbf{最新價} & \textbf{漲跌} & \textbf{漲跌\%}\tabularnewline
+\midrule
+12/11 & 台積電 & 2,010.00 & -100 & -4.74\%\\
+12/12 & 台積電 ADR & 330.97 & +6.71 & +2.07\%\\
+12/12 & 輝達 & 127.530 & +1.96 & +1.56\%\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+資料呈現應同時保留正負符號與百分比符號，避免讀者誤讀。數值以期末考題提供資料為準，呈現時保留原始題目的小數位與符號。
+
+\section{圖表與視覺化設計}
+圖表應遵循簡潔、可讀及一致性的原則。標題與圖說需清楚說明內容，圖片解析度應足夠，且圖說置於圖下方。以下以淡江大學 Logo 展示單圖與雙圖版面。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=8cm]{../logo-tku.png}
+\caption{淡江大學識別圖示（Fig. 1）。\label{fig:tku1}}
+\end{figure}
+
+圖~\ref{fig:tku1} 示範將圖檔置於頁面中央的版面方式。適當留白能提升識別性並避免版面過度擁擠。
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\subfloat[識別圖示 A]{\includegraphics[width=7.5cm]{../logo-tku.png}}
+\subfloat[識別圖示 B]{\includegraphics[width=7.5cm]{../logo-tku.png}}
+\end{adjustwidth}
+\caption{淡江大學 Logo 雙欄配置（Fig. 2）。\label{fig:tku2}}
+\end{figure}
+
+\clearpage
+\section{數學與程式碼排版}
+在學術文件中，公式應使用數學環境而非純文字，以確保符號與排版一致。例如，漲跌百分比可表示為：
+\begin{equation}
+R=\frac{P_1-P_0}{P_0}\times 100\%
+\label{eq:return}
+\end{equation}
+其中 $P_0$ 為前一價格，$P_1$ 為目前價格。公式~\ref{eq:return} 可用於量化變化幅度。
+
+\subsection{LaTeX 程式碼範例}
+下列範例示範在 LaTeX 中加入自動行號與語法區塊：
+
+\begin{lstlisting}[language=Python,caption={市場資料檔案讀取範例}]
+market = [
+    {"time": "12/11", "name": "台積電", "change_pct": -4.74},
+    {"time": "12/12", "name": "台積電 ADR", "change_pct": 2.07},
+    {"time": "12/12", "name": "輝達", "change_pct": 1.56},
+]
+positive = [row for row in market if row["change_pct"] > 0]
+print("正向漲幅筆數:", len(positive))
+\end{lstlisting}
+
+程式碼區塊可自動產生行號，並透過單一樣式設定字體、背景色、換行及框線。這有助於技術報告維持一致性。
+
+\section{討論與結論}
+專業排版能提升內容的可信度與閱讀效率。標題層級、摘要、圖表、公式及參考文獻共同構成研究脈絡。透過\LaTeX{} 的交叉參照與目錄功能，可減少日後增加圖表或章節時的維護成本。
+
+本文件已完成中英文學術排版、章節目錄、市場資料表格、TKU 圖示、數學公式及程式碼區塊，並使用 MDPI `accept` 格式移除論文右側行號。透過 XeLaTeX 編譯，可在不犧牲中文可讀性的情況下維持國際期刊風格。
+
+\clearpage
+\appendixstart
+\appendix
+\section{附錄：作業完成檢核}
+\begin{tabularx}{\textwidth}{XX}
+\toprule
+\textbf{檢核項目} & \textbf{完成狀態}\\
+\midrule
+文件頁數 & 已達五頁以上\\
+章節與目錄 & 已建立並可正常顯示\\
+作者資訊 & 已依題目修改姓名與註腳\\
+Fig. 1 / Fig. 2 & 已換為 TKU Logo 圖示\\
+右側行號 & 已移除\\
+Table 1 & 已更新指定市場資料\\
+程式碼 & 已加入 listings 自動行號\\
+編譯環境 & 已使用 XeLaTeX 編譯\\
+\bottomrule
+\end{tabularx}
+
+\begin{thebibliography}{999}
+\bibitem{latex} Leslie Lamport, \emph{LaTeX: A Document Preparation System}, 2nd ed., Addison-Wesley, 1994.
+\bibitem{mdpi} MDPI, ``Manuscript Templates and Instructions,'' accessed 2026.
+\bibitem{tku} Tamkang University, ``Department of Information Management,'' accessed 2026.
+\end{thebibliography}
+
+\end{document}
